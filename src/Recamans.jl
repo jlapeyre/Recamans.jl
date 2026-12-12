@@ -74,7 +74,7 @@ countmap(N::Integer) = countmap(recaman(N))
     multmap(N::Integer)
 
 Return a map from multiplicities of entries in `r` to lists of entries with the
-corresponding multiplicity.
+corresponding multiplicity. Each list is sorted.
 
 The second method takes countmap of a Recamán sequence, and returns the same map from
 multiplicities of entries to vectors. The first method constructs the countmap as an
@@ -96,6 +96,7 @@ function multmap(cmap::Dict{Int, Int})
         arr = get!(mmap, count, Int[])
         push!(arr, n)
     end
+    foreach(sort!, values(mmap))  # Dict iteration order is not stable across Julia versions
     mmap
 end
 multmap(r::Recaman) = multmap(countmap(r))
