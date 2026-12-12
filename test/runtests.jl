@@ -12,7 +12,7 @@ using Test
     @test multmap(recaman(25)) == expected_map
 
     N = 50
-    @test numunique(recaman(N)) == numuniqe(N)
+    @test numunique(recaman(N)) == numunique(N)
     @test countmap(recaman(N)) == countmap(N)
     @test multmap(recaman(N)) == multmap(N)
 end
